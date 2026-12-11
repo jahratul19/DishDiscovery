@@ -50,10 +50,21 @@ function display(data) {
 
         var newDiv = document.createElement("div");
 
-        newDiv.innerHTML = `
-            <h3>${data.meals[i].strMeal}</h3>
-            <img src="${data.meals[i].strMealThumb}" width="200">
-        `;
+        
+newDiv.innerHTML = `
+    <h3>Meal Title: ${data.meals[i].strMeal}</h3>
+
+    <p>Meal ID: ${data.meals[i].idMeal}</p>
+
+    <p>Meal Name: ${data.meals[i].strMeal}</p>
+
+    <img src="${data.meals[i].strMealThumb}" width="200">
+
+    <p>Cooking Instructions:</p>
+
+    <p>${data.meals[i].strInstructions}</p>
+`;
+
 
         oldContent.appendChild(newDiv);
 
@@ -77,8 +88,17 @@ function showAllMeals() {
         var newDiv = document.createElement("div");
 
         newDiv.innerHTML = `
-            <h3>${allMeals[i].strMeal}</h3>
+            <h3>Meal Title: ${allMeals[i].strMeal}</h3>
+
+            <p>Meal ID: ${allMeals[i].idMeal}</p>
+
+            <p>Meal Name: ${allMeals[i].strMeal}</p>
+
             <img src="${allMeals[i].strMealThumb}" width="200">
+
+            <p>Cooking Instructions:</p>
+
+            <p>${allMeals[i].strInstructions}</p>
         `;
 
         oldContent.appendChild(newDiv);
@@ -88,4 +108,5 @@ function showAllMeals() {
     document.getElementById("showAllButton").style.display = "none";
 
 }
+
 
