@@ -1,4 +1,4 @@
-
+var allMeals = [];
 function connect() {
 
     var searchTerm = document.getElementById("searchBox").value;
@@ -21,7 +21,6 @@ function connect() {
 }
 
 
-
 function display(data) {
 
     var oldContent = document.getElementById("displayArea");
@@ -30,8 +29,11 @@ function display(data) {
 
     if (data.meals == null) {
         document.getElementById("messageArea").innerHTML = "No meals found!";
+        allMeals = [];
         return;
     }
+
+    allMeals = data.meals;
 
     var mealCount = parseInt(document.getElementById("mealCount").value);
 
@@ -57,4 +59,33 @@ function display(data) {
 
     }
 
+    if (mealCount < allMeals.length) {
+        document.getElementById("showAllButton").style.display = "inline-block";
+    }
+
 }
+
+
+function showAllMeals() {
+
+    var oldContent = document.getElementById("displayArea");
+
+    oldContent.innerHTML = "";
+
+    for (var i = 0; i < allMeals.length; i++) {
+
+        var newDiv = document.createElement("div");
+
+        newDiv.innerHTML = `
+            <h3>${allMeals[i].strMeal}</h3>
+            <img src="${allMeals[i].strMealThumb}" width="200">
+        `;
+
+        oldContent.appendChild(newDiv);
+
+    }
+
+    document.getElementById("showAllButton").style.display = "none";
+
+}
+
